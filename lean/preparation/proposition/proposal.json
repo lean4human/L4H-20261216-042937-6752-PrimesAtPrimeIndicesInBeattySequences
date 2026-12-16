@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every irrational real number $\\alpha > 1$",
+      "id": "irrational-real-slope",
+      "lean_fragment": "∀ (α : ℝ), 1 < α → Irrational α →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "下标 $p$ 取遍自然数中的素数。",
+      "id": "prime-natural-index",
+      "lean_fragment": "p : ℕ | Nat.Prime p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a real number $x$, $\\lfloor x\\rfloor$ denotes the greatest integer at most $x$.",
+      "id": "floor-of-real-product",
+      "lean_fragment": "Nat.floor (α * (p : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "使得 $\\lfloor p\\alpha\\rfloor$ 也是素数？",
+      "id": "prime-floor-value",
+      "lean_fragment": "Nat.Prime (Nat.floor (α * (p : ℝ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "无穷多个素数 $p$，使得 $\\lfloor p\\alpha\\rfloor$ 也是素数",
+      "id": "infinitely-many-distinct-indices",
+      "lean_fragment": "Set.Infinite {p : ℕ | Nat.Prime p ∧ Nat.Prime (Nat.floor (α * (p : ℝ)))}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c58f881e199e18eaac3352b0ce60ccdc4c051ec4",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition explicitly checks the primality of both the index and the floored term and asks for infinitely many such indices at each admissible slope.",
+      "credit": "Paul Erdős posed the prime-index question in 1965. I. M. Vinogradov established the equidistribution result behind the unrestricted-index case. The Formal Conjectures authors formalized the prime-index question as erdos_972.",
+      "motivation": "Vinogradov’s theorem yields infinitely many prime terms in every Beatty sequence with an irrational slope greater than one. Erdős asks whether infinitely many of those terms occur at prime indices.",
+      "statement": "For every irrational real number $\\alpha > 1$, are there infinitely many prime numbers $p$ for which $\\lfloor p\\alpha\\rfloor$ is also prime?",
+      "title": "Primes at prime indices in Beatty sequences (Erdős Problem 972)"
+    },
+    "zh": {
+      "contribution": "Lean 命题分别检查下标和向下取整后的贝蒂项是否为素数，并要求每个符合假设的斜率都有无穷多个这样的下标。",
+      "credit": "Paul Erdős 于 1965 年提出素数下标问题。I. M. Vinogradov 的均匀分布定理推出任意正整数下标情形。Formal Conjectures 作者以 erdos_972 形式化该问题。",
+      "motivation": "对每个大于一的无理斜率，Vinogradov 的定理推出贝蒂序列有无穷多个素数项。Erdős 追问其中是否有无穷多项位于素数下标。",
+      "statement": "对每一个大于 $1$ 的无理实数 $\\alpha$，是否都有无穷多个素数 $p$，使得 $\\lfloor p\\alpha\\rfloor$ 也是素数？",
+      "title": "贝蒂序列中素数下标处的素数（埃尔德什第 972 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-042937-6752-PrimesAtPrimeIndicesInBeattySequences",
+  "review_scope": {
+    "boundary_cases": "α 严格大于一且必须无理。零与一由下标素性排除。二可以作为下标，像值等于下标也允许。",
+    "correspondence": {
+      "conclusion": "对每个此类 α，p 及其向下取整后的贝蒂项均为素数的下标集合是否无限。",
+      "correspondence": "原刊、双语冻结题面及 Lean 对应于同一命题。两个 Nat.Prime 分别检查下标和像值，Set.Infinite 量化不同下标。实数乘法交换律给出稿面与 Lean 乘积顺序的等价。",
+      "definitions": "印刷第 197 页第 1 节开头约定 p、q 均表示素数。冻结稿以向下取整释义原刊方括号。",
+      "hypotheses": "α 是任意大于一的无理实数，作为下标的 p 取自然数中的素数。",
+      "reviewer": "site-review-jFU9fyAyuhrrlC2JGNzSNYB5Azrw3MWJrrdHnjzwBwo",
+      "scope": "第 210 页末句给出待判定命题。同段前一句的无条件结果只对任意正整数下标证明存在无穷多素数项。",
+      "source_statement": "Paul Erdős，1965 年，Lectures on Modern Mathematics 第三卷印刷第 210 页，PDF 第 16 页。以“Using the results of [24] Turán proved”起头的一段末句提出本题。"
+    },
+    "dependencies": "数学对应依据原刊第 197、210 页和冻结的 Mathlib 命题。背景归属另核对原刊 [24]、Vinogradov 1948 年书目、Bloom 第 972 题和固定提交的 erdos_972。",
+    "domains": "斜率在实数中取值，下标在自然数中取值。合法下标与斜率的乘积为正，目标用自然数下取整保留普通向下取整的值。",
+    "nonvacuity": "平方根二满足斜率限制。下标二的取整值是二，下标三的取整值是四。这两个候选的成员资格不同。",
+    "preparer": "site-publication-c58f881e199e18eaac3352b0ce60ccdc4c051ec4",
+    "reviewer": "site-review-jFU9fyAyuhrrlC2JGNzSNYB5Azrw3MWJrrdHnjzwBwo",
+    "source_sha256": "f15b63bf1f9bb4ea819d89b34f7521a2fa51e7e0efbb681a3806e491d9822006",
+    "target_digest": "50f9b97413917d39992468dcd512aada22df63f1e56698a1b55fc957a3fb789c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "1965, printed p. 210, final sentence of the paragraph beginning “Using the results of [24] Turán proved”.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the question in the cited source. The Formal Conjectures authors formalized the statement as erdos_972. I. M. Vinogradov’s equidistribution theorem implies the preceding result for unrestricted indices.",
+    "revision": "c58f881e199e18eaac3352b0ce60ccdc4c051ec4",
+    "sha256": "f15b63bf1f9bb4ea819d89b34f7521a2fa51e7e0efbb681a3806e491d9822006"
+  },
+  "source_digest": "f15b63bf1f9bb4ea819d89b34f7521a2fa51e7e0efbb681a3806e491d9822006",
+  "sources": {
+    "README.md": {
+      "sha256": "f15b63bf1f9bb4ea819d89b34f7521a2fa51e7e0efbb681a3806e491d9822006"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (α : ℝ), 1 < α → Irrational α →\n  Set.Infinite {p : ℕ | Nat.Prime p ∧ Nat.Prime (Nat.floor (α * (p : ℝ)))}\n\n)\n",
+    "state": "preparing",
+    "target_digest": "50f9b97413917d39992468dcd512aada22df63f1e56698a1b55fc957a3fb789c"
+  },
+  "target_id": "proposition"
+}

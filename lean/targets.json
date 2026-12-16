@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "50f9b97413917d39992468dcd512aada22df63f1e56698a1b55fc957a3fb789c",
-      "source": {
-        "revision": "c58f881e199e18eaac3352b0ce60ccdc4c051ec4",
-        "path": "README.md",
-        "sha256": "f15b63bf1f9bb4ea819d89b34f7521a2fa51e7e0efbb681a3806e491d9822006",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "1965, printed p. 210, final sentence of the paragraph beginning “Using the results of [24] Turán proved”.",
-        "prior_credit": "Paul Erdős posed the question in the cited source. The Formal Conjectures authors formalized the statement as erdos_972. I. M. Vinogradov’s equidistribution theorem implies the preceding result for unrestricted indices."
-      },
       "reading": {
         "en": {
           "statement": "For every irrational real number $\\alpha > 1$, are there infinitely many prime numbers $p$ for which $\\lfloor p\\alpha\\rfloor$ is also prime?",
@@ -35,7 +23,43 @@
           "title": "贝蒂序列中素数下标处的素数（埃尔德什第 972 题）",
           "value": "形式化明确要求下标及其对应的贝蒂序列项均为素数。这个要求适用于每个大于一的无理斜率。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "α 严格大于一且必须无理。零与一由下标素性排除。二可以作为下标，像值等于下标也允许。",
+        "correspondence": {
+          "conclusion": "对每个此类 α，p 及其向下取整后的贝蒂项均为素数的下标集合是否无限。",
+          "correspondence": "原刊、双语冻结题面及 Lean 对应于同一命题。两个 Nat.Prime 分别检查下标和像值，Set.Infinite 量化不同下标。实数乘法交换律给出稿面与 Lean 乘积顺序的等价。",
+          "definitions": "印刷第 197 页第 1 节开头约定 p、q 均表示素数。冻结稿以向下取整释义原刊方括号。",
+          "hypotheses": "α 是任意大于一的无理实数，作为下标的 p 取自然数中的素数。",
+          "reviewer": "site-review-jFU9fyAyuhrrlC2JGNzSNYB5Azrw3MWJrrdHnjzwBwo",
+          "scope": "第 210 页末句给出待判定命题。同段前一句的无条件结果只对任意正整数下标证明存在无穷多素数项。",
+          "source_statement": "Paul Erdős，1965 年，Lectures on Modern Mathematics 第三卷印刷第 210 页，PDF 第 16 页。以“Using the results of [24] Turán proved”起头的一段末句提出本题。"
+        },
+        "dependencies": "数学对应依据原刊第 197、210 页和冻结的 Mathlib 命题。背景归属另核对原刊 [24]、Vinogradov 1948 年书目、Bloom 第 972 题和固定提交的 erdos_972。",
+        "domains": "斜率在实数中取值，下标在自然数中取值。合法下标与斜率的乘积为正，目标用自然数下取整保留普通向下取整的值。",
+        "evidence": {
+          "audit_sha256": "07b554321d5a92067ae8d15f4b6c95c038cc0ef9e65903cf98df0444c0bcb8a3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "30c6f1e17940e9d79d809e8d81074cf09b29e4361ccd0f61e64f77ab740c72f1"
+        },
+        "nonvacuity": "平方根二满足斜率限制。下标二的取整值是二，下标三的取整值是四。这两个候选的成员资格不同。",
+        "preparer": "site-publication-c58f881e199e18eaac3352b0ce60ccdc4c051ec4",
+        "reviewer": "site-review-jFU9fyAyuhrrlC2JGNzSNYB5Azrw3MWJrrdHnjzwBwo",
+        "source_sha256": "f15b63bf1f9bb4ea819d89b34f7521a2fa51e7e0efbb681a3806e491d9822006",
+        "target_digest": "50f9b97413917d39992468dcd512aada22df63f1e56698a1b55fc957a3fb789c"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "1965, printed p. 210, final sentence of the paragraph beginning “Using the results of [24] Turán proved”.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the question in the cited source. The Formal Conjectures authors formalized the statement as erdos_972. I. M. Vinogradov’s equidistribution theorem implies the preceding result for unrestricted indices.",
+        "revision": "c58f881e199e18eaac3352b0ce60ccdc4c051ec4",
+        "sha256": "f15b63bf1f9bb4ea819d89b34f7521a2fa51e7e0efbb681a3806e491d9822006"
+      },
+      "state": "ready",
+      "target_digest": "50f9b97413917d39992468dcd512aada22df63f1e56698a1b55fc957a3fb789c"
     }
   }
 }

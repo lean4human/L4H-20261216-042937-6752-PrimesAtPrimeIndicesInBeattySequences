@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "严格下界排除 α = 1 和较小斜率，无理性条件排除所有大于一的有理数。",
+      "clause": "irrational-real-slope",
+      "conclusion": "对每个合格的 α，结论分别要求其素数下标且取整值为素数的下标集合为无限集。",
+      "definitions": "ℝ 对应题面的实数，Irrational α 表示 α 不是任何有理数在实数中的像。",
+      "dependencies": "实数、严格次序和无理性的语义来自 Mathlib。原刊段落继承的限定与目标的两个前提对应。",
+      "hypotheses": "同一 α 必须同时满足 1 < α 和 Irrational α。原刊第 210 页在同段写出这两个条件。",
+      "nonvacuity": "平方根二是一个大于一的无理实数，因此存在满足两条前提的实数。",
+      "quantifiers": "外层的全称量词遍历实数 α，两条蕴含把结论限制到满足严格下界和无理性条件的每个 α。",
+      "scope_and_credit": "原刊第 210 页的作者是 Paul Erdős。斜率约束在该段两次出现，并适用于段末的提问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零与一由素性条件排除。下标二属于允许的候选，但仍要检验它对应的取整值。",
+      "clause": "prime-natural-index",
+      "conclusion": "第一个 Nat.Prime 保留原刊末句中的 primes p。合数下标无法进入见证集合。",
+      "definitions": "Nat.Prime p 是自然数的素性判断，正整数素数可无损地用 Lean 的自然数类型表示。",
+      "dependencies": "原刊第 197 页约定 p 和 q 表示素数，第 210 页段末还明写 primes p。Lean 使用 Mathlib 的 Nat.Prime。",
+      "hypotheses": "在任一大于一的无理斜率下，成员须先满足下标本身为素数，并同时满足像值的素性。",
+      "nonvacuity": "当 α 为平方根二时，下标二及其取整值二均为素数，给出一个合法成员。",
+      "quantifiers": "集合的绑定变量 p 遍历自然数。对每个斜率，存在无穷多个不同的 p 同时通过两个判断。",
+      "scope_and_credit": "对下标施加素性是 Erdős 段末提问的条件。前一句的 Vinogradov 推论允许任意正整数下标。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "即使 pα 大于 p，其下取整仍可等于 p。条件允许像值与下标相同，也排除了负值截断。",
+      "clause": "floor-of-real-product",
+      "conclusion": "Nat.floor 在此等于中文和英文定义的最大不超过 pα 的整数，其值可直接用于自然数素性判断。",
+      "definitions": "先把自然数 p 强制转换为实数，再求实数乘积的自然数下取整。实数乘法交换律对应稿中的 pα。",
+      "dependencies": "实数强制转换、实数乘法和 Nat.floor 由 Mathlib 提供。原刊第 210 页用方括号写下取整。",
+      "hypotheses": "筛选后的 p 至少为二，且 α 大于一。因此实数乘积大于 p，普通整数下取整为非负数。",
+      "nonvacuity": "α 为平方根二且 p 为二时，乘积严格介于二与三之间，下取整为二。",
+      "quantifiers": "对每个合格斜率及每个候选下标，实数乘积的向下取整确定唯一的整数结果。",
+      "scope_and_credit": "这一对应给出原刊段末方括号的取值语义。冻结稿在中英文假设中分别写明下取整定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "原文未要求 q 大于 p 或不同于 p。目标容许二取整到二，也会排除三取整到四的情形。",
+      "clause": "prime-floor-value",
+      "conclusion": "取整值必须是素数。原刊第 197 页对 q 的素数约定赋予第 210 页末句右侧这一条件。",
+      "definitions": "第二个 Nat.Prime 作用于 Nat.floor 算出的自然数，等价于令 q 取该值并要求 q 为素数。",
+      "dependencies": "从原刊第 197 页的符号约定和第 210 页的等式确定 q 的语义，Lean 直接检验唯一的像值。",
+      "hypotheses": "合取把这项检验与下标素性同时施于同一个 p。斜率条件在两项判断之外统一施加。",
+      "nonvacuity": "取斜率平方根二，p 等于二时像值为素数，p 等于三时像值为合数。两例区分了两个素性判断。",
+      "quantifiers": "每个计入无限集的下标 p 都必须满足像值的素性。原刊的 q 唯一确定为该向下取整值。",
+      "scope_and_credit": "Vinogradov 推论与 Erdős 的提问都要求像值为素数。后一项同时保留下标的素性。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单个下标二即使合格也只能提供一个成员。对任意自然数上界，集合无限要求存在更大的合格下标。",
+      "clause": "infinitely-many-distinct-indices",
+      "conclusion": "原刊末句的 infinitely many primes p 对应整个下标集合的无限性，题面的疑问对应这个待判定的命题。",
+      "definitions": "集合推导式以自然数下标为元素，两个素性谓词同时决定其成员资格。",
+      "dependencies": "Mathlib 的 Set.Infinite 表达集合无限性。冻结 Lean 文件以 Prop 记录待判定命题。",
+      "hypotheses": "取用同一个任意的大于一的无理斜率，自始至终保留两处素性条件。",
+      "nonvacuity": "例如平方根二满足斜率限制，且下标二确实进入对应集合。判定是否无限仍需要推及任意上界。",
+      "quantifiers": "对每个合格 α，Set.Infinite 断言满足两个条件的不同 p 有无穷多个。",
+      "scope_and_credit": "原刊末句提出双素性问题。Vinogradov 用无理倍素数的模一均匀分布解决下标可为任意正整数的旁支。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "30c6f1e17940e9d79d809e8d81074cf09b29e4361ccd0f61e64f77ab740c72f1",
+  "repository": "lean4human/L4H-20261216-042937-6752-PrimesAtPrimeIndicesInBeattySequences",
+  "reviewer_operation": "site-review-jFU9fyAyuhrrlC2JGNzSNYB5Azrw3MWJrrdHnjzwBwo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "印刷第 210 页所定位段落先给出每个大于一的无理 α 的背景，末句问是否有无穷多个素数 p 满足 [pα] = q。印刷第 197 页第 1 节明确约定 p、q 均表示素数。下取整确定唯一的 q，故两处 Nat.Prime 与原文条件等价。对素数 q 和 β = 1/α，q 出现在任意正整数下标的贝蒂序列中，等价于半开区间 [qβ, (q+1)β) 含一个整数。长度 β 在零与一之间，且 qβ 无理，这又等价于小数部分 {qβ} > 1−β。Vinogradov 的均匀分布定理使 q 无限多，相应下标也各不相同。这个推导未施加下标素性，因此只回答原刊末句之前的旁支。冻结命题对每个合格的 α 断言两个素性谓词的共同见证集合无限，保留了末句的完整数学范围。",
+  "source_digest": "f15b63bf1f9bb4ea819d89b34f7521a2fa51e7e0efbb681a3806e491d9822006",
+  "target_id": "proposition"
+}
