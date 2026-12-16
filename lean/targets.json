@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-042937-6752-PrimesAtPrimeIndicesInBeattySequences",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "50f9b97413917d39992468dcd512aada22df63f1e56698a1b55fc957a3fb789c",
+      "source": {
+        "revision": "7c42b73410a84406cbc55c65c192a7db7aa60402",
+        "path": "README.md",
+        "sha256": "14174b531e66438d61b60b7188c76963cbf3ab37b4e9627bdae1355cb9d07855",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "1965, printed p. 210, final sentence of the paragraph beginning “Using the results of [24] Turán proved”.",
+        "prior_credit": "Paul Erdős posed the question in the cited source. The Formal Conjectures authors formalized the statement as erdos_972. I. M. Vinogradov’s equidistribution theorem implies the preceding result for unrestricted indices."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every irrational real number $\\alpha > 1$, are there infinitely many prime numbers $p$ for which $\\lfloor p\\alpha\\rfloor$ is also prime?",
+          "title": "Primes at prime indices in Beatty sequences (Erdős Problem 972)",
+          "value": "The formal statement specifies that both the index and its Beatty term must be prime, for each irrational slope greater than one."
+        },
+        "zh": {
+          "statement": "对每一个大于 $1$ 的无理实数 $\\alpha$，是否都有无穷多个素数 $p$，使得 $\\lfloor p\\alpha\\rfloor$ 也是素数？",
+          "title": "贝蒂序列中素数下标处的素数（埃尔德什第 972 题）",
+          "value": "形式化明确要求下标及其对应的贝蒂序列项均为素数。这个要求适用于每个大于一的无理斜率。"
+        }
+      }
+    }
+  }
 }
