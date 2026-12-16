@@ -1,3 +1,19 @@
+# Primes at prime indices in Beatty sequences (Erdős Problem 972)
+
+## Original statement
+
+For every irrational real number $\alpha > 1$, are there infinitely many prime numbers $p$ for which $\lfloor p\alpha\rfloor$ is also prime?
+
+## Source or original work
+
+Paul Erdős, Some recent advances and current problems in number theory, Lectures on Modern Mathematics, vol. III (1965), p. 210, paragraph beginning “Using the results of [24] Turán proved”.
+
+## Definitions and assumptions
+
+The index $p$ ranges over the prime natural numbers. For a real number $x$, $\lfloor x\rfloor$ denotes the greatest integer at most $x$.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
